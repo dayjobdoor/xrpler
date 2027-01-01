@@ -1,6 +1,6 @@
 {
   "name": "xrpler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The XRP Ledger, for Pi: read-only tools for accounts, tokens, markets and amendments, a wallet that signs only what you approve, and skills",
   "keywords": [
     "pi-package",
