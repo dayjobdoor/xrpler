@@ -1,0 +1,7 @@
+node_modules/
+test/.snippets-*/
+# wrangler's local state: its cf.json holds the developer's location.
+.wrangler/
+.DS_Store
+# Tax records: /xrp tax export writes them where pi was started.
+xrpler-tax-*/

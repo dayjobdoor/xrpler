@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1c"/><stop offset="1" stop-color="#17305f"/></linearGradient>
+    <radialGradient id="moon" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#fffdf4"/><stop offset="0.7" stop-color="#f3e7c9"/><stop offset="1" stop-color="#d9c394"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0.6" stop-color="#ffe9b8" stop-opacity="0.38"/><stop offset="0.78" stop-color="#ffe9b8" stop-opacity="0.1"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+    <clipPath id="tile"><rect width="256" height="256" rx="58"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="url(#night)"/>
+    <circle cx="128" cy="108" r="136" fill="url(#glow)"/>
+    <circle cx="128" cy="108" r="82" fill="url(#moon)"/>
+    <g fill="#dcc99f" opacity="0.4"><circle cx="71" cy="106" r="8"/><circle cx="187" cy="100" r="10"/><circle cx="128" cy="44" r="6"/><circle cx="118" cy="172" r="7"/></g>
+    <!-- the XRP symbol, free for anyone to use: ripple.com/insights/growing-support-xrp-symbol -->
+    <g fill="#0b1738" transform="translate(74.240 63.480) scale(0.21)">
+      <path d="M437 0h74L357 152.480c-55.770 55.190-146.190 55.190-202 0L.94 0H75L192 115.830a91.110 91.110 0 0 0 127.910 0Z"/>
+      <path d="M74.050 424H0L155 270.580c55.770-55.190 146.190-55.190 202 0L512 424H438L320 308.170a91.110 91.110 0 0 0-127.910 0Z"/>
+    </g>
+    <!-- the moon on the water -->
+    <g fill="#f6e6bd"><rect x="70" y="206" width="116" height="7" rx="3.500"/><rect x="92" y="221" width="72" height="6" rx="3" opacity="0.7"/><rect x="108" y="235" width="40" height="5" rx="2.500" opacity="0.45"/></g>
+  </g>
+</svg>

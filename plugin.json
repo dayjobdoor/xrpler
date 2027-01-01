@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xrpler",
+  "version": "0.1.0",
+  "description": "XRP Ledger for coding agents: XRPL docs and read-only ledger MCP servers (accounts, tokens, supply, exchange prices, derivatives, ecosystem, DEX, AMM, lending, positions, dry-runs; the xrpler server needs bun), XRPLF skills and xrp-dev skills. In Pi, also a wallet with approved signing",
+  "author": {
+    "name": "dayjobdoor",
+    "email": "dayjobdoor@gmail.com"
+  },
+  "homepage": "https://github.com/dayjobdoor/xrpler#readme",
+  "repository": "https://github.com/dayjobdoor/xrpler",
+  "license": "MIT",
+  "keywords": [
+    "xrpl",
+    "xrp-ledger",
+    "mcp",
+    "skills"
+  ]
+}

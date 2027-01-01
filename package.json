@@ -1,0 +1,95 @@
+{
+  "name": "xrpler",
+  "version": "0.1.0",
+  "description": "The XRP Ledger, for Pi: read-only tools for accounts, tokens, markets and amendments, a wallet that signs only what you approve, and skills",
+  "keywords": [
+    "pi-package",
+    "xrpl",
+    "xrp-ledger",
+    "mcp",
+    "skills"
+  ],
+  "license": "MIT",
+  "author": "dayjobdoor <dayjobdoor@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dayjobdoor/xrpler.git"
+  },
+  "homepage": "https://github.com/dayjobdoor/xrpler#readme",
+  "bugs": "https://github.com/dayjobdoor/xrpler/issues",
+  "type": "module",
+  "files": [
+    "extensions",
+    "mcp",
+    "skills",
+    "mcp.json",
+    "plugin.json",
+    "README.md",
+    "LICENSE",
+    "assets/icon.png",
+    "assets/image.jpg",
+    "assets/xrp.png",
+    "themes",
+    "assets/themes",
+    "docs"
+  ],
+  "bin": {
+    "xrpler-mcp": "mcp/stdio.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/prompt.ts",
+      "./extensions/mcp.ts",
+      "./extensions/footer.ts",
+      "./extensions/wallet.ts",
+      "./extensions/market.ts",
+      "./extensions/defi.ts",
+      "./extensions/tax.ts",
+      "./extensions/evidence.ts",
+      "./extensions/network.ts",
+      "./extensions/nft.ts"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "themes": [
+      "./themes"
+    ],
+    "image": "https://raw.githubusercontent.com/dayjobdoor/xrpler/main/assets/image.jpg",
+    "video": "https://raw.githubusercontent.com/dayjobdoor/xrpler/main/assets/demo.mp4"
+  },
+  "scripts": {
+    "check": "tsc --noEmit && tsc -p test/workerd && bun scripts/check.ts && bun test --timeout 30000",
+    "test:live": "XRPLER_LIVE=1 bun test --timeout 30000",
+    "test:workerd": "bun scripts/workerd.ts",
+    "sync:skills": "bun scripts/sync-official-skills.ts",
+    "render:images": "bun scripts/render-images.ts",
+    "render:themes": "bun scripts/themes.ts",
+    "render:screens": "bun scripts/render-screens.ts",
+    "render:demo": "bun scripts/render-demo.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-schema": "1.12.0",
+    "uqr": "0.1.3",
+    "xrp-dev": "0.1.0-beta.8"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.12.0",
+    "@earendil-works/pi-tui": "1.12.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/bun": "^1.5.0",
+    "typescript": "^7"
+  }
+}

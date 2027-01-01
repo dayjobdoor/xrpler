@@ -1,0 +1,63 @@
+# npm release from a version tag, without a stored token (trusted publishing over OIDC). Steps: docs/maintenance.md. The
+# file name must stay `publish.yml`: it is part of the trust configuration on npmjs.com.
+name: publish
+on:
+  push:
+    tags: ["v*"]
+  # By hand it is a rehearsal: the checks and the tarball, nothing published.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: github.event_name == 'push'
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: bun
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun pm pack --ignore-scripts --destination "$RUNNER_TEMP/pack"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-tarball
+          path: ${{ runner.temp }}/pack/*.tgz
+          if-no-files-found: error
+          # The approval in `npm-publish` can take days.
+          retention-days: 7
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-publish
+    permissions:
+      contents: write # the release
+      id-token: write # trusted publishing and provenance
+    steps:
+      # This job holds the publishing right, so it installs and builds nothing: it publishes the tarball `verify` checked.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-tarball
+          path: pack
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install -g npm@11.21.1 # trusted publishing needs 11.5.1 or newer
+      # npm has the version already when it was published by hand (the first one), or when only the release below failed.
+      - run: npm view "xrpler@${GITHUB_REF_NAME#v}" version || npm publish "./pack/xrpler-${GITHUB_REF_NAME#v}.tgz" --access public
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ./pack/*.tgz --repo "$GITHUB_REPOSITORY" --verify-tag --title "xrpler $GITHUB_REF_NAME" --generate-notes
