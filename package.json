@@ -41,6 +41,7 @@
       "./extensions/prompt.ts",
       "./extensions/mcp.ts",
       "./extensions/footer.ts",
+      "./extensions/seeds.ts",
       "./extensions/wallet.ts",
       "./extensions/market.ts",
       "./extensions/defi.ts",
