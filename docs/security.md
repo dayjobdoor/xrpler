@@ -6,8 +6,14 @@ What xrpler protects, from whom, and what it refuses.
 
 - The extension takes `XRPL_SEED` out of Pi's environment when it loads, so the bash tool and the programs Pi starts do not inherit it, and no tool ever returns it. It is kept in memory for the process (it survives `/reload` and `/new`), never written to disk.
 - Pi's own environment at startup stays readable by any process of your user, so the agent's bash tool can still reach it with `ps eww` (macOS) or `/proc/<pid>/environ` (Linux), even though xrpler removes it from what Pi passes on. A seed in an environment variable is therefore a hot wallet.
-- Any XRPL seed in a tool's result (that one, or one in a `.env` file) is replaced with `[XRPL seed hidden by xrpler]` before it is saved in the session or sent to the model. Your own screen may still show it while the command runs. One you type into the chat, or print with `!`, is not sent to the model, but the session file keeps it. Seeds are told by their checksum. A tool call that contains the placeholder is blocked, since writing it back would destroy the real seed.
-- This guards against accidents, not against an agent that means to take a seed: one that is encoded, split or sent off by the command itself is not seen. Mnemonics, hex private keys and other services' secrets are not covered.
+- Any XRPL key in a tool's result, a chat message or a file attached to one is replaced with `[XRPL seed hidden by xrpler]` before it is saved in the session or sent to the model; everything sent to the model is checked once more. Covered:
+  - a seed, told by its checksum whatever stands next to it, as it is or in base64 or hex
+  - Xaman's secret numbers, told by their check digits
+  - a hex private key, a hex seed or a mnemonic, only next to a name such as `privateKey`, `master_key` or `mnemonic`
+  - the value of `XRPL_SEED`, even mistyped, and its bytes in hex
+- The genesis account's seed is public and left as it is.
+- A tool call that contains the placeholder is blocked, since writing it back would destroy the real key. While a seed is held, so is a bash command that reads Pi's starting environment (`ps eww`, `/proc/<pid>/environ`).
+- This guards against accidents, not against an agent that means to take a seed: a script that reads the environment itself, or a command that encrypts, splits or sends off a seed, is not stopped. Your own screen may show a key while a command runs, and the session file keeps the output of a `!` command. Other services' secrets are not covered.
 - No keys, seeds or tokens go into the repo, skills or tests.
 
 ## Signing

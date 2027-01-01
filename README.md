@@ -89,7 +89,7 @@ export default {
 | `extensions/evidence.ts` | `xrpl_xls`, `xrpl_tx`, `xrpl_definitions`, `xrpl_source`: answers with sources (see [Evidence](docs/requirements.md#evidence)) |
 | `extensions/network.ts` | `xrpl_amendments`, `xrpl_validators`: amendment votes and the default UNL |
 | `extensions/nft.ts` | `xrpl_nfts`, `xrpl_nft`, `xrpl_did`, `/xrp nfts`, `/xrp did` |
-| `extensions/seeds.ts` | Hides XRPL seeds in tool results and in what goes to the model ([docs/security.md](docs/security.md#the-seed)) |
+| `extensions/seeds.ts` | Hides XRPL keys from the model and the session file ([docs/security.md](docs/security.md#the-seed)) |
 | `extensions/footer.ts` | xrpler's footer: Pi's segments plus the network and wallet |
 | `skills/xrpl-defi` | Building and checking DEX, AMM, vault and loan transactions; the tests check that each example encodes |
 | `skills/xrpl-tax` | How the agent helps with the yen records without giving tax advice |
